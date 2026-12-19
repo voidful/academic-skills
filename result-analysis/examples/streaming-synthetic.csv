@@ -1,0 +1,17 @@
+setting,unit,method,value
+locked,S1,base,12.0
+locked,S1,rerank,12.6
+locked,S2,base,10.0
+locked,S2,rerank,10.2
+locked,S3,base,14.0
+locked,S3,rerank,13.9
+locked,S4,base,12.0
+locked,S4,rerank,12.9
+editable,S1,base,10.0
+editable,S1,rerank,8.6
+editable,S2,base,9.0
+editable,S2,rerank,8.0
+editable,S3,base,11.0
+editable,S3,rerank,9.0
+editable,S4,base,10.0
+editable,S4,rerank,8.4

@@ -83,7 +83,7 @@ we obtain [result 2]. Finally, Theorem C yields [conclusion].
 
 | 定理 | 陳述摘要 | 常見用途 |
 |------|---------|---------|
-| Cauchy-Schwarz inequality | $|\langle x, y \rangle| \leq \|x\| \cdot \|y\|$ | 內積估計、上界推導 |
+| Cauchy-Schwarz inequality | $\lvert\langle x, y \rangle\rvert \leq \|x\| \cdot \|y\|$ | 內積估計、上界推導 |
 | Triangle inequality | $\|x + y\| \leq \|x\| + \|y\|$ | 距離估計 |
 | Jensen's inequality | $f(\mathbb{E}[X]) \leq \mathbb{E}[f(X)]$ for convex $f$ | 凸函數、期望值界 |
 | Hölder's inequality | $\|fg\|_1 \leq \|f\|_p \|g\|_q$ where $1/p+1/q=1$ | $L^p$ 空間估計 |
@@ -98,7 +98,7 @@ we obtain [result 2]. Finally, Theorem C yields [conclusion].
 | 定理 | 陳述摘要 | 常見用途 |
 |------|---------|---------|
 | Markov's inequality | $\Pr[X \geq a] \leq \mathbb{E}[X]/a$ | 基本尾界 |
-| Chebyshev's inequality | $\Pr[|X-\mu| \geq k\sigma] \leq 1/k^2$ | 方差尾界 |
+| Chebyshev's inequality | $\Pr[\lvert X-\mu\rvert \geq k\sigma] \leq 1/k^2$ | 方差尾界 |
 | Hoeffding's inequality | 有界隨機變數和的集中不等式 | 有限樣本界 |
 | Bernstein's inequality | 考慮方差的集中不等式 | 更緊的集中界 |
 | Chernoff bound | 矩生成函數尾界 | 指數型集中 |

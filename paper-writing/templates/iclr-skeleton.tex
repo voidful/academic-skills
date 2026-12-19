@@ -2,7 +2,8 @@
 % Replace placeholders marked with <...> before use
 \documentclass{article}
 
-% ICLR style — update year as needed
+% Anonymous submission. Use the style for the target year.
+% https://github.com/ICLR/Master-Template/raw/master/iclr2025.zip
 \usepackage{iclr2025_conference}
 
 \usepackage[utf8]{inputenc}
@@ -31,12 +32,12 @@
 \maketitle
 
 \begin{abstract}
-% 4-sentence structure:
+% Suggested coverage
 % S1: Problem context and importance
 % S2: Key limitation of existing approaches
 % S3: Our approach and key insight
 % S4: Main results and significance
-\todo{Write abstract — 150-250 words}
+\todo{Question, comparison, main finding and scope}
 \end{abstract}
 
 %% ============================================================
@@ -47,16 +48,12 @@
 
 \todo{Specific problem statement}
 
-\todo{Prior work limitations}
+\todo{Closest precedent, conditions and testable expectation}
 
-\todo{Our approach — key insight}
+\todo{Our approach --- key insight}
 
-Our contributions are summarized as follows:
-\begin{itemize}
-    \item \todo{Contribution 1}
-    \item \todo{Contribution 2}
-    \item \todo{Contribution 3}
-\end{itemize}
+% Repeat for distinct, independently supported claims.
+\todo{What changes for the reader, under what conditions, and where to verify it}
 
 %% ============================================================
 \section{Related Work}
@@ -82,7 +79,7 @@ Our contributions are summarized as follows:
 \section{Method}
 \label{sec:method}
 
-\todo{Method overview — reference Figure 1}
+\todo{Method overview --- reference Figure 1}
 
 \subsection{<Component 1>}
 \label{sec:component1}
@@ -103,15 +100,17 @@ Our contributions are summarized as follows:
 
 \subsection{Setup}
 \label{sec:setup}
-\todo{Datasets, baselines, metrics, implementation details}
+\todo{Data splits, strongest matched baseline, tuning budgets, metrics and implementation}
 
+% Trace every claim to a table, figure or proof in your working notes.
+% Distinguish planned tests, exploratory patterns and independent checks.
 \subsection{Main Results}
 \label{sec:main_results}
-\todo{Main comparison and analysis}
+\todo{Matched comparison, effect size, uncertainty and failure conditions}
 
 \subsection{Ablation Study}
 \label{sec:ablation}
-\todo{Component-wise analysis}
+\todo{Which control distinguishes competing explanations? State what remains unresolved}
 
 \subsection{Analysis}
 \label{sec:analysis}
@@ -121,7 +120,7 @@ Our contributions are summarized as follows:
 \section{Discussion and Conclusion}
 \label{sec:conclusion}
 
-\todo{Summary, limitations, broader impact, future work}
+\todo{Decision supported by the evidence, boundary and next decisive test}
 
 % Reproducibility Statement (encouraged by ICLR)
 \subsubsection*{Reproducibility Statement}
@@ -131,8 +130,12 @@ Our contributions are summarized as follows:
 % \subsubsection*{Ethics Statement}
 % \todo{Ethical considerations}
 
-\bibliography{references}
-\bibliographystyle{iclr2025_conference}
+\IfFileExists{references.bib}{%
+  \bibliography{references}
+  \bibliographystyle{iclr2025_conference}
+}{%
+  \todo{Supply references.bib with verified sources before submission}
+}
 
 %% ============================================================
 \appendix

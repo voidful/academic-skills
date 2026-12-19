@@ -2,8 +2,9 @@
 % Replace placeholders marked with <...> before use
 \documentclass[11pt]{article}
 
-% ACL style — update year as needed
-\usepackage[hyperref]{acl2025}
+% Anonymous submission using the official ACL style (acl.sty, acl_natbib.bst).
+% https://github.com/acl-org/acl-style-files
+\usepackage[review]{acl}
 
 \usepackage{times}
 \usepackage{latexsym}
@@ -37,34 +38,30 @@
 
 \begin{abstract}
 % NLP-style abstract: task, challenge, approach, results
-\todo{Write abstract — 150-250 words}
+\todo{Question, comparison, main finding and scope}
 \end{abstract}
 
 %% ============================================================
 \section{Introduction}
 \label{sec:intro}
 
-\todo{Motivation — why this NLP problem matters}
+\todo{Motivation --- why this NLP problem matters}
 
-\todo{Specific challenge and gap in existing work}
+\todo{Closest precedent, conditions and testable expectation}
 
 \todo{Our approach and linguistic/computational insight}
 
 \todo{Results summary}
 
-Our contributions include:
-\begin{itemize}
-    \item \todo{Contribution 1}
-    \item \todo{Contribution 2}
-    \item \todo{Contribution 3}
-\end{itemize}
+% Repeat for distinct, independently supported claims.
+\todo{What changes for the reader, under what conditions, and where to verify it}
 
 %% ============================================================
 \section{Related Work}
 \label{sec:related}
 
 \paragraph{<Topic 1>.}
-\todo{Related work — highlight difference from our work}
+\todo{Related work --- highlight difference from our work}
 
 \paragraph{<Topic 2>.}
 \todo{Related work group 2}
@@ -100,10 +97,10 @@ Our contributions include:
 \label{sec:setup}
 
 \paragraph{Datasets.}
-\todo{Dataset descriptions — include language, size, split info}
+\todo{Dataset descriptions --- include language, size, split info}
 
 \paragraph{Baselines.}
-\todo{Baseline systems}
+\todo{Strongest feasible baseline, simple alternative and tuning budgets}
 
 \paragraph{Evaluation Metrics.}
 \todo{Metrics with justification}
@@ -115,11 +112,13 @@ Our contributions include:
 \section{Results and Analysis}
 \label{sec:results}
 
+% Trace every claim to a table, figure or proof in your working notes.
+% Distinguish planned tests, exploratory patterns and independent checks.
 \subsection{Main Results}
-\todo{Main comparison table}
+\todo{Matched comparison, effect size, uncertainty and failure conditions}
 
 \subsection{Ablation Study}
-\todo{Component analysis}
+\todo{Which control distinguishes competing explanations? State what remains unresolved}
 
 \subsection{Error Analysis}
 % ACL specifically values error analysis
@@ -136,7 +135,7 @@ Our contributions include:
 %% ============================================================
 \section{Conclusion}
 \label{sec:conclusion}
-\todo{Summary, limitations, future work}
+\todo{Decision supported by the evidence, boundary and next decisive test}
 
 %% ============================================================
 % Limitations section (required by ACL since 2023)
@@ -151,8 +150,12 @@ Our contributions include:
 % \section*{Acknowledgments}
 % \todo{Funding, computing resources, helpful discussions}
 
-\bibliography{references}
-\bibliographystyle{acl_natbib}
+\IfFileExists{references.bib}{%
+  \bibliography{references}
+  \bibliographystyle{acl_natbib}
+}{%
+  \todo{Supply references.bib with verified sources before submission}
+}
 
 %% ============================================================
 \appendix
@@ -166,6 +169,6 @@ Our contributions include:
 
 \section{Annotation Guidelines}
 \label{app:annotation}
-\todo{If applicable — human evaluation setup}
+\todo{If applicable --- human evaluation setup}
 
 \end{document}

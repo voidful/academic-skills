@@ -2,8 +2,9 @@
 % Replace placeholders marked with <...> before use
 \documentclass{article}
 
-% NeurIPS style — update year as needed
-\usepackage[final]{neurips_2025}
+% Anonymous main-track submission. Use the style for the target year.
+% https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip
+\usepackage[main]{neurips_2025}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -39,12 +40,12 @@
 \maketitle
 
 \begin{abstract}
-% 4-sentence structure:
+% Suggested coverage
 % S1: Problem context and importance
 % S2: Key limitation of existing approaches
 % S3: Our approach and key insight
 % S4: Main results and significance
-\todo{Write abstract — 150-250 words}
+\todo{Question, comparison, main finding and scope}
 \end{abstract}
 
 %% ============================================================
@@ -58,18 +59,14 @@
 \todo{Specific problem statement}
 
 % P3: Existing approaches and their limitations
-\todo{Prior work limitations}
+\todo{Closest precedent, conditions and testable expectation}
 
 % P4: Our approach — key insight and method overview
 \todo{Our approach overview}
 
-% P5: Contributions list
-Our main contributions are:
-\begin{itemize}
-    \item \todo{Contribution 1 — conceptual/methodological}
-    \item \todo{Contribution 2 — technical}
-    \item \todo{Contribution 3 — empirical}
-\end{itemize}
+% P5: Contribution
+% Repeat for distinct, independently supported claims.
+\todo{What changes for the reader, under what conditions, and where to verify it}
 
 %% ============================================================
 \section{Related Work}
@@ -90,7 +87,7 @@ Our main contributions are:
 \label{sec:method}
 
 % Overview paragraph — the "30-second version"
-\todo{Method overview — reference Figure 1}
+\todo{Method overview --- reference Figure 1}
 
 \subsection{Problem Formulation}
 \label{sec:formulation}
@@ -119,19 +116,21 @@ Our main contributions are:
 \todo{Dataset descriptions and statistics}
 
 \paragraph{Baselines.}
-\todo{Baseline methods and their configurations}
+\todo{Strongest feasible baseline, simple alternative and tuning budgets}
 
 \paragraph{Implementation details.}
 \todo{Hyperparameters, hardware, training details}
 
+% Trace every claim to a table, figure or proof in your working notes.
+% Distinguish planned tests, exploratory patterns and independent checks.
 \subsection{Main Results}
 \label{sec:main_results}
 
-\todo{Main comparison table and analysis}
+\todo{Matched comparison, effect size, uncertainty and failure conditions}
 
 % Example table structure:
 % \begin{table}[t]
-% \caption{Main results on <benchmark>. Best in \textbf{bold}, second best \underline{underlined}.}
+% \caption{Results on <benchmark> at <budget>. Report units and uncertainty.}
 % \label{tab:main}
 % \centering
 % \begin{tabular}{lcc}
@@ -141,14 +140,14 @@ Our main contributions are:
 % Baseline 1 & 00.0 & 00.0 \\
 % Baseline 2 & 00.0 & 00.0 \\
 % \midrule
-% \ours & \textbf{00.0} & \textbf{00.0} \\
+% \ours & 00.0 & 00.0 \\
 % \bottomrule
 % \end{tabular}
 % \end{table}
 
 \subsection{Ablation Study}
 \label{sec:ablation}
-\todo{Ablation experiments — one table per research question}
+\todo{Which control distinguishes competing explanations? State what remains unresolved}
 
 \subsection{Analysis}
 \label{sec:analysis}
@@ -159,7 +158,7 @@ Our main contributions are:
 \label{sec:conclusion}
 
 % P1: Summarize what we did and key findings
-\todo{Summary}
+\todo{Decision supported by the evidence, boundary and next decisive test}
 
 % P2: Limitations
 \todo{Limitations}
@@ -173,8 +172,12 @@ Our main contributions are:
 % \todo{Acknowledgments}
 % \end{ack}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+\IfFileExists{references.bib}{%
+  \bibliographystyle{plainnat}
+  \bibliography{references}
+}{%
+  \todo{Supply references.bib with verified sources before submission}
+}
 
 %% ============================================================
 % Appendix

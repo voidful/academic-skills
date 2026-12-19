@@ -2,7 +2,7 @@
 
 ## 核心原則
 
-結論是讀者（和 reviewer）閱讀的最後一個部分。它的功能不是重複前文，而是提煉出最核心的 takeaway，並誠實地討論限制和展望。好的結論讓 reviewer 帶著正面印象結束閱讀；壞的結論讓人覺得虎頭蛇尾。
+結論要回答研究結果改變了哪項判斷、在哪些條件下仍應沿用原做法，以及哪個實驗會使這個判斷改變。核對[主張卡](../../shared/claim-card.md)的原始範圍與裁決。以下方法和數字均為示意。
 
 ---
 
@@ -18,15 +18,10 @@
 
 We presented SparseRecon, a coarse-to-fine framework for
 high-quality 3D reconstruction from sparse input views.
-Our key insight is that an explicit, even coarse, geometric
-proxy provides strong structural guidance that enables
-neural implicit representations to produce coherent results
-in unobserved regions. Through a geometry-conditioned
-refinement module, our method adaptively focuses
-representational capacity on geometrically complex areas.
-Experiments on three benchmarks demonstrate consistent
-improvements over existing methods, with an average gain
-of 2.3~dB PSNR using only 3 input views.
+On DTU with three input views, we measured a 2.29~dB PSNR
+gain over RegNeRF. The largest decrease among the tested
+component removals occurred when we disabled the geometry proxy.
+The comparison leaves the role of proxy capacity unresolved.
 ```
 
 **要點**：
@@ -41,7 +36,7 @@ of 2.3~dB PSNR using only 3 input views.
 
 1. **誠實性**：reviewer 會更尊重誠實面對限制的作者
 2. **預防質疑**：主動承認限制比被 reviewer 指出要好得多
-3. **頂會要求**：NeurIPS 2021 起明確要求 broader impact 和 limitations
+3. **範圍辨識**：指出資料、模型或預算改變時，哪些推論需要重新驗證
 
 ```latex
 \paragraph{Limitations.}
@@ -53,8 +48,7 @@ metal (\cref{fig:failure}a).
 Second, our depth sampling strategy uses a fixed number
 of hypotheses ($D = 128$), which may be insufficient for
 scenes with large depth ranges.
-Third, while our method is significantly faster than
-per-scene optimization approaches, the stereo network
+Third, the stereo network
 adds approximately 30\% overhead compared to direct
 neural rendering methods.
 ```
@@ -86,8 +80,7 @@ which we plan to explore in future work.
 **注意事項**：
 - 要具體，不要寫 "We will improve our method in the future"
 - 每個方向最好引用一篇相關論文，表示可行性
-- 2-3 個方向即可，不要列太多
-- 至少有一個方向超越當前問題，展示更廣泛的影響
+- 優先說明哪個對照最能區分目前仍成立的解釋。
 
 ---
 
@@ -109,10 +102,8 @@ Our framework can be easily extended to video
 reconstruction, achieving real-time performance.
 
 % ✅ 只總結前文已有的內容
-Our experiments demonstrate consistent improvements
-across three benchmarks, validating the effectiveness
-of explicit geometric guidance for sparse-view
-reconstruction.
+In the three-view DTU comparison, removing the geometry
+proxy reduced PSNR by 2.36~dB.
 ```
 
 **黃金法則**：結論中的每一句話都應該能在前文找到對應的內容。
@@ -154,37 +145,30 @@ technical advances.
 
 ## 完整範例
 
+沿用[合成檢索案例](advanced-techniques.md)，保留選擇規則、反例與下一個區辨實驗。
+
 ```latex
 \section{Conclusion}
 \label{sec:conclusion}
 
-We presented SparseRecon, a coarse-to-fine framework for
-3D reconstruction from sparse input views. By introducing
-an explicit geometry proxy as structural guidance, our
-method overcomes the ill-posed nature of sparse-view
-reconstruction, producing coherent and detailed results
-in both observed and unobserved regions. Extensive
-experiments on DTU, BlendedMVS, and Tanks\&Temples
-demonstrate that SparseRecon consistently outperforms
-existing methods, achieving an average improvement of
-2.3~dB PSNR while using only 3 input views.
+For the reader we tested, the best of the two retrieval depths
+under equal allocation depended on the token budget. Retrieving
+twelve documents increased exact match by three percentage points
+at 4,096 tokens and reduced it by five at 1,024 tokens. A developer
+selecting retrieval depth by candidate recall alone would have
+chosen twelve in both cases.
 
 \paragraph{Limitations.}
-Our method assumes approximately Lambertian surfaces and
-may produce artifacts on highly specular objects. The
-fixed depth sampling resolution ($D = 128$) can be
-suboptimal for scenes with extreme depth variation.
-Additionally, our approach requires known camera poses,
-limiting its applicability in fully uncalibrated settings.
+The comparison covers one reader and two budgets. It cannot
+locate the budget at which the ordering changes. The association
+between visible evidence and answer accuracy also leaves the
+role of distracting passages unresolved.
 
 \paragraph{Future Work.}
-Promising extensions include integrating material-aware
-rendering to handle non-Lambertian surfaces, adopting
-adaptive depth sampling for improved efficiency, and
-jointly estimating camera poses to remove the calibration
-requirement. We also plan to explore the application of
-our geometric reasoning framework to downstream tasks
-such as sparse-view semantic understanding.
+A controlled test could replace equal spans of context with
+either the missing evidence or an unrelated passage of the same
+length. Similar recovery in both conditions would weaken the
+explanation based on lost evidence.
 ```
 
 ---
@@ -194,9 +178,9 @@ such as sparse-view semantic understanding.
 ```
 □ 是否用 3-5 句話總結了核心貢獻？
 □ 是否提到了最重要的數字結果？
-□ 是否列出了 2-3 個真實的 limitations？
+□ 是否交代足以改變決策的限制？
 □ Limitations 是否具體而非籠統？
-□ 是否列出了 2-3 個 future work 方向？
+□ 下一個實驗能否推翻目前的解釋？
 □ Future work 是否從 limitations 自然延伸？
 □ 是否沒有引入新資訊？
 □ 總長度是否控制在半頁以內？

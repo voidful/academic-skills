@@ -10,27 +10,27 @@
 
 ### 原理
 
-學術 reviewer 每年審數十篇到上百篇論文。他們沒有時間仔細讀每一個字。研究顯示，reviewer 在前 30 秒內就會形成對論文的初步印象，而這個印象對最終評分有巨大影響。
+用 30 秒快速閱讀模擬讀者拿到初稿的情境，檢查主要論點和限制能否在短時間內辨認。秒數只是練習安排。
 
-### 30 秒內 reviewer 看的東西
+### 快速檢查
 
 按優先順序排列：
 
 1. **標題**（5 秒）
    - 能否立即理解這篇論文在做什麼？
-   - 是否有新穎的關鍵詞吸引注意？
+   - 標題聲稱的範圍是否與證據相符？
 
 2. **摘要**（10 秒）
    - 前兩句能否理解問題和方法？
-   - 最後一句有沒有數字結果？
+   - 關鍵比較有沒有具體數字與適用條件？
 
 3. **Figure 1**（10 秒）
    - 能否直覺理解方法的核心？
    - 圖的品質是否專業？
 
 4. **Table 1 / 主結果**（5 秒）
-   - 有沒有加粗的最佳結果？
-   - 改進幅度明顯嗎？
+   - 能否看出最強同約束對照與成本？
+   - 關鍵例外是否可見？
 
 ### 實踐方法
 
@@ -72,28 +72,28 @@ neural reconstruction.
 - 必須是**自解釋的**——不看正文也能理解
 - 字體要足夠大（列印後仍可讀）
 - 標註要清楚（輸入→處理→輸出的流向）
-- 如果是結果對比圖，要有明顯的視覺差異
+- 結果對比圖交代案例選取方式，並列具代表性的成功與失敗案例
 
 #### Table 1 優化
 
-- 最佳結果加粗，一眼可見
-- 你的方法在最後一行，用 `\midrule` 分隔
-- 改進幅度最好 > 1%（否則 reviewer 不會印象深刻）
+- 標明主要指標、方向、比較條件與不確定性。
+- 同列最強可比基準、簡單替代方案和主要反例。
+- 對照實際使用情境評估效應大小，避免設定跨任務通用的百分比門檻。
 
 ---
 
 ## 禁用詞彙完整清單
 
-### 絕對禁止
+### 避免誇大
 
-這些詞在任何情況下都不應該出現在學術論文中：
+下列詞若代替證據就應改寫。保留專業術語原義，例如 novel view synthesis：
 
 | 禁用詞 | 問題 | 替代 |
 |--------|------|------|
 | novel | 過度使用，已失去意義 | we propose / we introduce / we present |
 | groundbreaking | 誇大 | effective / promising / competitive |
 | revolutionize | 誇大 | improve / advance / enable |
-| dramatically | 誇大 | significantly / substantially / by X% |
+| dramatically | 誇大 | by X percentage points / from Y to Z |
 | obviously | 傲慢 | (直接陳述事實) |
 | clearly | 可能不 clear | As shown in Fig. X / Table X shows |
 | very / really | 空洞 | (用具體數字代替) |
@@ -102,6 +102,10 @@ neural reconstruction.
 | interestingly | 主觀 | notably / we observe that |
 | unfortunately | 不必要的情感 | however / a limitation is |
 | believe | 主觀 | hypothesize / expect / observe |
+| elegantly | 華而不實，沒有技術資訊 | describe the actual mechanism |
+| seamlessly | 行銷語氣 | specify the interface or transition |
+| theoretically | 若無定理支撐就是空話 | by Theorem X / under Assumption Y |
+| effectively | 常用來遮掩缺乏證據 | report the measured effect |
 
 ### 謹慎使用
 
@@ -126,9 +130,37 @@ neural reconstruction.
 | 描述結果 | achieves / attains / yields |
 | 比較優勢 | improves over / outperforms ... by X |
 | 觀察現象 | We observe that / We find that |
-| 分析原因 | This is because / We attribute this to |
+| 待驗證的解釋 | One possible explanation is / The result is consistent with |
 | 假設 | We hypothesize that / We conjecture that |
 | 承認限制 | A limitation of our approach is / Our method may struggle with |
+
+---
+
+## 避免模板化語氣
+
+LLM 生成文本常見的問題不是單一詞彙，而是固定節奏反覆出現：用分號或破折號把句子串得很滿、把 therefore/thus 放在句中強行轉折、用空泛副詞包裝普通設計。這些寫法會讓 reviewer 覺得作者在「潤色」而不是在「說清楚」。
+
+### 高風險句型
+
+```latex
+% ❌ 模板化、語氣過滿
+Our framework elegantly integrates retrieval and generation;
+therefore, it seamlessly addresses the aforementioned
+limitations.
+
+% ✅ 具體說明機制與效果
+Our framework retrieves task-relevant passages before each
+decoding step and conditions the decoder state on the
+retrieved evidence. This design reduces unsupported
+generation by 6.4 points in our factuality evaluation.
+```
+
+### 改寫原則
+
+- 若副詞刪掉後句意不變，就刪掉。
+- 若句子靠 semicolon 或 em dash 連接兩個 claim，優先拆成兩句。
+- "Therefore"、"thus"、"hence" 只能用在前文真的完成推理時；不要用它們假裝有邏輯。
+- 不要反覆強調「我們滿足了某個需求」。說一次設計，接一次證據。
 
 ---
 

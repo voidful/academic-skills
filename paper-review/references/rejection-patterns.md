@@ -12,11 +12,11 @@
 
 ### 常見症狀
 
-1. **增量改進**：只是在已有方法上做了微小的修改（如換一個 loss function、加一個 layer）
+1. **增量改進**：修改未產生能改變決策或理解的新證據。若簡單改動揭示必要條件，需保留該洞見
 2. **Trivial 延伸**：將 A 方法直接搬到 B 問題上，沒有新的技術挑戰
 3. **已知結果的簡單組合**：將兩個已有方法拼在一起，沒有新的洞見
 4. **工程改進而非研究貢獻**：主要是調參或 tricks 的堆疊
-5. **與 concurrent work 高度重疊**：獨立發展但貢獻被搶先
+5. **重疊的先例**：先核對時間、設定與場次規則，分清同期獨立研究和已知結果
 
 ### 範例情境
 
@@ -101,7 +101,7 @@
 
 ### 範例情境
 
-**情境 A：統計不顯著**
+**情境 A：不確定性未報告**
 > 論文聲稱在三個資料集上都取得了 SOTA，但改進幅度分別為 0.1%、0.3%、0.2%，且沒有報告標準差或 p-value。
 
 **情境 B：選擇性報告**
@@ -114,7 +114,7 @@
 
 **推薦的表述方式：**
 
-- 「The improvements over [baseline X] are marginal (e.g., 0.2% on Dataset A). Without statistical significance tests (e.g., paired t-test, bootstrap), it is unclear whether these improvements are meaningful.」
+- 「The reported gain over [X] is 0.2 percentage points on dataset A. Please report a paired interval using [independent unit] and discuss whether the gain changes the deployment decision.」
 - 「I notice that the results on Datasets E and F (Appendix Table X) show degraded performance compared to the baseline. It would be important to discuss these cases and analyze when the method underperforms.」
 - 「The claim in the abstract that the method 'significantly outperforms all existing methods' does not appear to be fully supported by the experimental results, particularly on [specific benchmarks].」
 
@@ -133,16 +133,17 @@
 
 ### 常見症狀
 
-1. **缺少重要 baselines**：遺漏了該領域最新或最相關的對比方法
-2. **資料集太少**：只在一兩個資料集上實驗，無法驗證泛化性
+1. **缺少重要 baselines**：遺漏了在相同限制下最可能改變結論的對比方法
+2. **泛化證據不足**：只測一種場景，卻宣稱跨場景通用
 3. **沒有 ablation study**：方法有多個組件但不知道每個組件的貢獻
 4. **缺少分析**：只有數字沒有洞見，不知道方法為什麼有效或何時失效
 5. **遺漏的評估指標**：只報告對自己有利的指標
+6. **缺少 sanity baseline**：沒有檢查簡單策略是否已能在 benchmark 上拿高分
 
 ### 範例情境
 
 **情境 A：缺少 SOTA baseline**
-> 一篇 2026 年的論文比較的最新 baseline 是 2023 年的方法，忽略了 2024-2025 年間發表的多個更強的方法。
+> 文章宣稱在低延遲場景達到最佳準確率，主表卻只與未調校的內部版本比較。相關工作中已有使用同等輸入且滿足延遲限制的更強方法。
 
 **情境 B：缺少 ablation**
 > 論文提出了一個包含三個新組件的方法（新 loss、新 architecture、新 training strategy），但只報告了完整方法的結果，沒有分析每個組件的貢獻。
@@ -153,14 +154,18 @@
 **情境 D：遺漏指標**
 > 一篇生成模型的論文只報告 FID score，沒有報告 diversity metrics（如 recall、coverage），而論文的方法可能犧牲了多樣性來換取品質。
 
+**情境 E：benchmark 被簡單策略打穿**
+> 一篇 RAG 論文聲稱生成器帶來推理能力提升，但沒有 retrieval-only baseline。若只把檢索段落直接抽取或複製就能拿到接近分數，論文的核心 claim 會大幅削弱。
+
 ### 如何在審稿中指出
 
 **推薦的表述方式：**
 
-- 「Several important baselines are missing from the comparison, notably [X] (ICML 2025) and [Y] (NeurIPS 2025), which are directly relevant and have shown strong performance on the same benchmarks.」
+- 「[Verified method] meets the latency and input constraints in Section 2. Including it at the same tuning budget would directly test the claim of best accuracy under these constraints.」
 - 「The paper would be significantly strengthened by an ablation study that isolates the contribution of each proposed component (the new loss, the architectural modification, and the training strategy).」
 - 「Given the claim of broad applicability, evaluating on additional datasets from different domains (e.g., [specific suggestions]) would be necessary to support this claim.」
 - 「Reporting only [metric A] may give an incomplete picture. I would suggest also reporting [metric B] and [metric C], which capture [aspect] that [metric A] does not.」
+- 「A sanity baseline such as [copy / retrieval-only / majority-class / simple heuristic] would help verify that the benchmark is measuring the claimed capability rather than a shortcut.」
 
 **避免的表述方式：**
 
@@ -214,24 +219,13 @@
 
 ---
 
-## 退稿模式的組合
+## 多個問題要追到共同根因
 
-一篇論文通常不會只觸發一個退稿模式。常見的組合包括：
+同一個不公平比較可能同時影響效果、方法與實驗完整性。在 review 只列一個主要問題，逐項說明哪些主張受影響。
 
-### 致命組合
+- 實測增益存在但歸因缺證據，建議收窄歸因或做等預算替換，保留可核對的效果。
+- 修正測量後關鍵結果反轉，撤回相應主張，核對是否仍有其他獨立證據。
+- 壓力測試只在適用範圍外失敗，標出邊界。若範圍內的常規替代就能推翻主張，才列為核心問題。
+- 只有摘要或缺附錄，標示不可見。不得把沒拿到全文當成作者沒有證據。
 
-- **貢獻不足 + 效果弱**：沒什麼新意，結果也不好 -> 幾乎確定被拒
-- **方法有缺 + 效果弱**：方法有問題且結果不佳 -> 強烈拒稿
-- **不清楚 + 方法有缺**：看不懂，而且看懂的部分有錯 -> 強烈拒稿
-
-### 可救組合
-
-- **貢獻好但寫不清楚**：核心想法有價值但需要重寫 -> borderline，視 rebuttal 而定
-- **方法健全但評估不全**：技術上正確但需要更多實驗 -> borderline，可以補做實驗
-- **效果好但貢獻定位不清**：結果不錯但沒有解釋清楚為什麼 -> 可以在 rebuttal 中改善
-
-### 審稿時的考量
-
-- 觸發一個致命模式（如方法有根本性錯誤）通常就足以構成拒稿理由
-- 觸發兩個以上的非致命模式（如貢獻不足 + 評估不全）加起來也可能構成拒稿
-- 即使觸發了某個模式，如果論文在其他維度極其出色，仍需綜合考量
+最後依[模擬量表](scoring-rubric.md)說明哪些問題會影響建議及改判條件。

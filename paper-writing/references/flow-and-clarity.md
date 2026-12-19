@@ -154,6 +154,25 @@ we introduce a geometry-conditioned refinement module.
 
 ## 前後文連貫性檢查
 
+### 檢查 0：Bullet 是否真的平行
+
+Bullet 只能用於真正平行的項目，例如貢獻、實驗問題、資料集、消融條件。若 bullet 之間其實是因果、轉折或遞進關係，應改寫成段落；否則文章會像生成式摘要，而不是自然的學術論證。
+
+```
+❌ 假平行 bullet
+- We estimate coarse geometry from sparse views.
+- The geometry is noisy in occluded regions.
+- We refine the representation with a local module.
+
+✅ 改成遞進段落
+We first estimate coarse geometry from sparse views.
+However, this estimate is unreliable in occluded regions.
+We therefore refine the scene representation with a local
+module conditioned on the coarse geometry.
+```
+
+檢查方法：把每個 bullet 前加上「同時」。如果讀起來不合理，代表它們不是平行項目。
+
 ### 檢查 1：術語一致性
 
 全文對同一概念必須使用同一術語：
@@ -354,6 +373,8 @@ Experiments 末尾的分析自然引出結論中的總結和限制討論。
 □ Section 之間的銜接自然？
 □ 沒有假設讀者有超能力的地方？
 □ 結構對稱（類似組件用類似篇幅描述）？
+□ Bullet 是否只用於平行項目，而非取代段落推理？
+□ 是否避免用粗體、破折號或分號製造不必要的節奏感？
 ```
 
 ### 快速修復策略

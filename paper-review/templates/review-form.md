@@ -1,119 +1,65 @@
 # Standard Review Form
 
-Use this template to produce the formal review output in Step 4. Fill in each section based on the analysis from Steps 1-3.
+<!-- Follow the venue's form when available. Otherwise adapt these headings. Delete unused fields and instructions. Keep private notes separate. -->
 
----
+## Paper information
 
-## Paper Information
-
-- **Title:**
-- **Venue:**
-- **Track/Area:**
-
----
+- **Title or paper ID**
+- **Venue and track**
+- **Version and material reviewed** — identify any inaccessible sections or supplements that limit the assessment.
 
 ## Summary
 
-<!-- 2-4 sentences summarizing the paper's main contribution, proposed method, and key results. Demonstrate that you have carefully read the paper. -->
-
-
-
----
+<!-- In 2–4 sentences, state the question, constraints, method, and central result as reported. Distinguish observed performance from proposed explanations. -->
 
 ## Strengths
 
-<!-- List the main strengths of the paper. Be specific and reference sections, figures, or equations where appropriate. Order by importance (most significant first). -->
-
-1. **[S1]**
-2. **[S2]**
-3. **[S3]**
-
----
+1. **[S1]** [What would change if the main claim held? What does the paper establish, compared with the strongest applicable alternative? Cite the section, theorem, or table.]
+2. **[S2]** [An independent contribution that stands even if a disputed interpretation changes.]
 
 ## Weaknesses
 
-<!-- List the main weaknesses. Be specific, constructive, and provide suggestions for improvement. Mark each as [Major] or [Minor]. Order by importance. -->
+1. **[Major][W1]** [Identify the claim and location, the strongest alternative explanation, and the evidence that still leaves the issue open. Describe the effect on the conclusion.]
+2. **[Minor][W2]** [Identify a local issue and suggest a fix.]
 
-1. **[Major][W1]**
-2. **[Major][W2]**
-3. **[Minor][W3]**
-
----
+<!-- Distinguish direct contradictions, absent controls, narrowed scope, and material outside the supplied excerpt. Do not invent a weakness to fill a slot. -->
 
 ## Questions for Authors
 
-<!-- List questions you would like the authors to address in the rebuttal. These should be genuine questions that could change your assessment. -->
-
-1. **[Q1]**
-2. **[Q2]**
-3. **[Q3]**
-
----
+1. **[Q1]** [Which clarification or existing comparison could resolve W1? What answer would change the assessment?]
 
 ## Suggestions for Improvement
 
-<!-- Concrete suggestions that would strengthen the paper, whether or not it is accepted. -->
-
-1.
-2.
-3.
-
----
+- **Highest priority** — [Specify a feasible check, the matched conditions, and what the competing explanations predict. Give the narrowest defensible wording if results are inconclusive.]
+- **Optional extensions** — [Distinguish further research from evidence necessary for the paper's present claim.]
 
 ## Minor Issues
 
-<!-- Typos, formatting issues, grammatical errors, and other small problems. Use bullet points. -->
-
--
--
--
-
----
+<!-- List specific locations and suggested corrections, if relevant. -->
 
 ## Missing References
 
-<!-- Any important related work that the authors should cite and discuss. -->
-
--
--
-
----
+<!-- Include verified works only. State which claim each affects and why. -->
 
 ## Rating
 
-- **Overall Score:** _ / 10
-- **Confidence:** _ / 5
+<!-- Use the venue's scale when supplied. Otherwise these are simulated reviewer ratings. Leave an unsupported overall judgment open. -->
 
-### Dimension Scores
+- **Overall score** — _ / 10
+- **Confidence** — _ / 5, based on [checks completed and limitations]
 
-| Dimension | Score (1-5) |
-|-----------|-------------|
-| Novelty & Contribution | |
-| Clarity & Writing | |
-| Experimental Rigor | |
-| Evaluation Completeness | |
-| Soundness of Method | |
+| Dimension | Score (1–5) or reason for no rating | Evidence |
+|---|---|---|
+| Novelty & Contribution | | |
+| Clarity & Writing | | |
+| Experimental Rigor | | |
+| Evaluation Completeness | | |
+| Soundness of Method | | |
 
----
+## Justification and Recommendation
 
-## Justification
-
-<!-- A brief paragraph (3-5 sentences) explaining your overall assessment. This should be consistent with the strengths, weaknesses, and scores above. -->
-
-
-
----
-
-## Recommendation
-
-<!-- One of: Strong Accept, Accept, Weak Accept, Borderline, Weak Reject, Reject, Strong Reject -->
-
-**Recommendation:**
-
----
+<!-- State the recommendation, the strongest supported contribution, and the decisive remaining concern. Explain which outcome would change the recommendation. Do not infer an acceptance probability. -->
 
 ## Confidential Comments to the Area Chair
 
-<!-- Optional. Use this section for comments that should not be shared with the authors, such as concerns about originality, ethical issues, or conflicts of interest. -->
-
-
+<!-- Optional. Deliver separately from author-facing feedback. -->

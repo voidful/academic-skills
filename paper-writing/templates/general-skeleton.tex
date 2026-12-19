@@ -16,8 +16,9 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{natbib}
-\usepackage{algorithm}
-\usepackage{algorithmic}
+% Enable these packages if you use the pseudocode example below.
+% \usepackage{algorithm}
+% \usepackage{algorithmic}
 
 % Custom commands
 \newcommand{\ours}{\textsc{<MethodName>}}
@@ -45,7 +46,7 @@
 
 \begin{abstract}
 % Structure: Problem → Gap → Method → Results → Impact
-\todo{Write abstract — 150-250 words}
+\todo{Question, comparison, main finding and scope}
 \end{abstract}
 
 %% ============================================================
@@ -53,20 +54,16 @@
 \label{sec:intro}
 
 % Funnel structure: broad → specific → gap → our work → contributions
-\todo{Opening paragraph — broad context}
+\todo{Opening paragraph --- broad context}
 
-\todo{Problem specification — what exactly needs solving}
+\todo{Problem specification --- what exactly needs solving}
 
-\todo{Existing approaches and why they fall short}
+\todo{Closest precedent, conditions and testable expectation}
 
-\todo{Our approach — key idea in one paragraph}
+\todo{Our approach --- key idea in one paragraph}
 
-\noindent Our main contributions are:
-\begin{enumerate}
-    \item \todo{Contribution 1 — conceptual/theoretical}
-    \item \todo{Contribution 2 — methodological}
-    \item \todo{Contribution 3 — empirical}
-\end{enumerate}
+% Repeat for distinct, independently supported claims.
+\todo{What changes for the reader, under what conditions, and where to verify it}
 
 %% ============================================================
 \section{Related Work}
@@ -76,7 +73,7 @@
 \todo{Group of related work with clear differentiation}
 
 \subsection{<Research Direction 2>}
-\todo{Another group — end each subsection with how we differ}
+\todo{Prior findings that limit or support the current claim}
 
 %% ============================================================
 \section{Preliminaries}
@@ -104,7 +101,7 @@
 \label{sec:method}
 
 % Start with overview paragraph + figure reference
-\todo{Method overview — ``Figure~\ref{fig:overview} illustrates...''}
+\todo{Method overview and reference to the overview figure if present}
 
 % \begin{figure}[t]
 %     \centering
@@ -119,7 +116,7 @@
 
 \subsection{<Core Component 1>}
 \label{sec:comp1}
-\todo{Detail with equations — justify each design choice}
+\todo{Detail with equations --- justify each design choice}
 
 \subsection{<Core Component 2>}
 \label{sec:comp2}
@@ -164,7 +161,7 @@
 \todo{Names, sizes, splits, preprocessing}
 
 \paragraph{Baselines.}
-\todo{Methods compared against, with citations}
+\todo{Strongest feasible baseline, simple alternative and tuning budgets}
 
 \paragraph{Metrics.}
 \todo{Evaluation metrics with definitions}
@@ -172,14 +169,16 @@
 \paragraph{Implementation Details.}
 \todo{Architecture, hyperparameters, hardware, runtime}
 
+% Trace every claim to a table, figure or proof in your working notes.
+% Distinguish planned tests, exploratory patterns and independent checks.
 \subsection{Main Results}
 \label{sec:main_results}
 
-\todo{Primary comparison — table + analysis paragraphs}
+\todo{Matched comparison, effect size, uncertainty and failure conditions}
 
 % Table template:
 % \begin{table}[t]
-% \caption{Comparison on <benchmark>. \textbf{Bold}: best. \underline{Underline}: second best.}
+% \caption{Results on <benchmark> at <budget>. Report units and uncertainty.}
 % \label{tab:main}
 % \centering
 % \begin{tabular}{lccc}
@@ -189,14 +188,14 @@
 % Baseline 1 & 00.0 & 00.0 & 00.0 \\
 % Baseline 2 & 00.0 & 00.0 & 00.0 \\
 % \midrule
-% \ours & \textbf{00.0} & \textbf{00.0} & \textbf{00.0} \\
+% \ours & 00.0 & 00.0 & 00.0 \\
 % \bottomrule
 % \end{tabular}
 % \end{table}
 
 \subsection{Ablation Study}
 \label{sec:ablation}
-\todo{Systematic removal/variation of components}
+\todo{Which control distinguishes competing explanations? State what remains unresolved}
 
 \subsection{Analysis}
 \label{sec:analysis}
@@ -207,7 +206,7 @@
 \label{sec:conclusion}
 
 % P1: What we did and key takeaways
-\todo{Summary of contributions and findings}
+\todo{Decision supported by the evidence, boundary and next decisive test}
 
 % P2: Limitations (be honest)
 \todo{Known limitations}
@@ -219,13 +218,18 @@
 \section*{Acknowledgments}
 \todo{Funding, compute, helpful discussions}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+\IfFileExists{references.bib}{%
+  \bibliographystyle{plainnat}
+  \bibliography{references}
+}{%
+  \todo{Supply references.bib with verified sources before submission}
+}
 
 %% ============================================================
 \appendix
 
-\section{Proof of Theorem~\ref{thm:main}}
+% Replace the heading with a reference to your theorem if applicable.
+\section{Proofs}
 \label{app:proof}
 \todo{Full proof}
 

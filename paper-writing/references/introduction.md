@@ -2,13 +2,36 @@
 
 ## 核心原則
 
-Introduction 是論文中最難寫的部分。它決定了 reviewer 是否認為你的工作值得被接收。一個好的 Introduction 必須在 1-1.5 頁內完成一個完整的邏輯論證：這個問題重要→現有方法不夠好→我們有更好的解法→我們的貢獻如下。
+Introduction 要讓讀者理解原先的判斷依據、尚待回答的問題和本文改變了什麼。下方數字、方法與引用鍵僅示範寫法。
+
+Introduction 也最容易暴露模板化寫作痕跡。若只有一兩段就從大背景跳到方法，或為了強調某個局部需求而改變全文重心，reviewer 會覺得 motivation 是硬接上去的。每一段都應該回答上一段自然產生的問題，而不是照模板填空。
 
 ---
 
+## 從發現切入
+
+如果最有價值的結果是反轉、簡化或失效邊界，先呈現一個讀者真的會做的選擇。原預期來自文獻、數學假設或研究團隊的事前紀錄？若只知道事後解釋，直接提出問題，避開「大家原本都相信」的敘事。
+
+沿用[合成檢索案例](advanced-techniques.md)，可以從具體決策和競爭解釋進入正文。
+
+```latex
+When choosing how many documents to retrieve, a developer can
+measure how often the candidate set contains a supporting passage.
+Each added document also reduces the space available to earlier
+documents if the reader divides a fixed token budget equally.
+Which effect matters more for answer accuracy?
+
+We compare four and twelve documents at two token budgets.
+The larger candidate set increased retrieval recall at both
+budgets. Answer accuracy moved in opposite directions.
+This pattern led us to examine which passages survived truncation.
+```
+
+末句點明後續分析來自觀察。若貢獻在於組件耦合，可改問「分開使用時都無效的兩個設計，在哪個條件下一起有用？」並指向能檢查交互作用的比較。
+
 ## 漏斗結構（Funnel Structure）
 
-Introduction 的邏輯必須遵循由寬到窄的漏斗結構：
+若主線是提出解法，可採用由寬到窄的漏斗結構：
 
 ```
 ┌─────────────────────────────────────────┐
@@ -25,7 +48,7 @@ Introduction 的邏輯必須遵循由寬到窄的漏斗結構：
 │    我們怎麼解決這個問題？                     │
 ├─────────────────────────────────────────┤
 │       貢獻列表                            │
-│    具體列出 3-4 個貢獻                      │
+│    列出可驗證的貢獻                      │
 └─────────────────────────────────────────┘
 ```
 
@@ -37,7 +60,7 @@ Introduction 的邏輯必須遵循由寬到窄的漏斗結構：
   - 從應用或現實需求切入
   - 不要太寬泛（"Deep learning has achieved great success..."）
   - 也不要太窄（直接跳到你的具體問題）
-  - 引用 2-3 篇高影響力的論文建立可信度
+  - 引用直接支持該預期或問題背景的工作
 
 **範例**：
 ```latex
@@ -77,7 +100,7 @@ remain unobserved.
 - **長度**：4-6 句
 - **技巧**：
   - 分類介紹現有方法的主要流派
-  - 每個流派指出一個核心缺陷
+  - 說明各流派的能力與未涵蓋的條件
   - 缺陷必須是客觀的、可驗證的
   - **不要攻擊先前工作**，而是客觀分析其限制
 
@@ -123,14 +146,8 @@ structure estimation and local detail refinement.
 
 ### 第 5 段：貢獻列表
 
-- **目標**：以清單形式明確列出 3-4 個貢獻
-- **格式**：使用 `\begin{itemize}` 或 `\begin{enumerate}`
-- **技巧**：
-  - 每個貢獻必須是**具體的、可驗證的**
-  - 第一個貢獻通常是方法本身
-  - 第二個貢獻通常是某個技術創新點
-  - 最後一個貢獻通常是實驗結果
-  - 避免說 "We are the first to..."（除非你 100% 確定）
+- **目標**：對每一項貢獻指出哪個問題獲得新答案，以及正文何處能核實。
+- 單一主張可用一句話，真正並列的貢獻再用清單。主張優先權前先核實最接近的前作及其適用範圍。
 
 **範例**：
 ```latex
@@ -145,11 +162,8 @@ In summary, our contributions are as follows:
     capacity based on the local geometric complexity,
     enabling detailed reconstruction in complex regions
     while maintaining efficiency.
-  \item Extensive experiments on three benchmarks (DTU,
-    BlendedMVS, Tanks\&Temples) demonstrate that SparseRecon
-    outperforms existing methods by 2.3~dB PSNR on average
-    using only 3 input views, while running 5$\times$ faster
-    than the nearest competitor.
+  \item At three input views on DTU, SparseRecon achieves
+    25.41~dB PSNR compared with 23.12~dB for RegNeRF.
 \end{itemize}
 ```
 
@@ -174,28 +188,15 @@ In summary, our contributions are as follows:
   sparse-view reconstruction into geometry estimation and
   appearance refinement, reducing the problem complexity.
 
-% ✅ 有數字支撐
-\item Extensive experiments demonstrate state-of-the-art
-  performance on three benchmarks, with 2.3 dB improvement
-  in PSNR using 3$\times$ fewer input views.
+% ✅ 有比較條件與範圍
+\item In an equal-allocation experiment with one reader,
+  retrieving twelve documents instead of four increased
+  exact match at 4,096 tokens and reduced it at 1,024 tokens.
 ```
 
-### 貢獻的數量
+### 貢獻的取捨
 
-- **最佳**：3 個貢獻
-- **可接受**：2-4 個貢獻
-- **過多**：5 個以上（會讓 reviewer 覺得你在灌水）
-- **過少**：1 個（會讓 reviewer 覺得貢獻不夠）
-
-### 貢獻的類型組合
-
-推薦的組合方式：
-
-| 貢獻 1 | 貢獻 2 | 貢獻 3 |
-|--------|--------|--------|
-| 方法/框架 | 技術創新 | 實驗結果 |
-| 問題定義 | 解法 | 理論分析 + 實驗 |
-| 新觀點/insight | 基於 insight 的方法 | 大規模實驗驗證 |
+移除一條貢獻後，如果讀者的理解、預測和決策都不變，把它併入方法說明。單一深入驗證的發現可以獨立成篇。方法、理論與實驗若共同回答一個問題，就沿著該問題組織證據。
 
 ---
 
@@ -219,6 +220,19 @@ robotics and AR applications.
 問題描述和方法之間沒有邏輯銜接——reader 不知道為什麼你的方法能解決前面提到的問題。
 
 **解法**：在描述方法前，用一句 "key observation" 或 "key insight" 連接問題和解法。
+
+### 錯誤 2.5：Introduction 像 LLM 摘要
+
+```latex
+% ❌ 太短且硬轉
+Sparse-view reconstruction is important for 3D vision.
+Existing methods have limitations. Therefore, we propose
+SparseRecon, an effective framework with three modules.
+```
+
+問題：背景、具體挑戰、現有方法分類、核心 insight 全部被壓成模板句，讀者無法判斷方法是否真的必要。
+
+**解法**：逐段建立問題、限制、設計選擇和可驗證預測的關係。若某個需求只是局部工程限制，放到 Method 或 Experiments，不要提升成 Introduction 主軸。
 
 ### 錯誤 3：貢獻列表與正文不符
 
@@ -278,10 +292,10 @@ Introduction 通常包含一張 Figure 1（方法概覽或問題示意圖）。�
 寫完 Introduction 後，回答以下問題：
 
 ```
-□ 讀完第一段，讀者能理解這個領域嗎？
-□ 讀完第二段，讀者能理解具體問題嗎？
-□ 讀完第三段，讀者能理解為什麼需要新方法嗎？
-□ 讀完第四段，讀者能理解你的核心 idea 嗎？
+□ 讀者能指出哪些人面臨什麼選擇？
+□ 既有預期是否有來源，且沒有把作者預期冒充學界共識？
+□ 引言是否保留了事前假設與事後探索的順序？
+□ 關鍵反例或限制是否出現在相應主張旁？
 □ 貢獻列表的每一條都是具體的、可驗證的嗎？
 □ Figure 1 是否被引用並解釋？
 □ 段落之間的邏輯銜接是否自然？

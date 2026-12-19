@@ -4,6 +4,8 @@
 
 Related Work 不是文獻列表。它的目的是幫助讀者理解你的工作在研究版圖中的位置，以及你與先前工作的本質差異。寫得好的 Related Work 會讓 reviewer 覺得你對領域有深刻理解；寫得差的會讓他們覺得你只是在湊引用。
 
+Related Work 也必須避免「看似合理但 citation 不匹配」的 LLM 痕跡。每個引用都要支撐句中的具體 claim，而不是只因關鍵字相似就被放進同一串 citation。
+
 ---
 
 ## 組織方式
@@ -78,7 +80,9 @@ as few as three views.
 
 ## 差異化比較
 
-Related Work 的核心價值在於差異化比較。每組相關工作的結尾必須說明你的方法與它們的**本質差異**。
+先核對與主張最接近的工作，尤其是已得到同一現象、使用不同名稱或只報在附錄的結果。列出原文位置、適用條件、預測、與當前結果的交集，以及本研究能多回答的問題。文獻中的最佳方法與本次實驗最強同約束基準可能不同，明列未直接重跑的比較。
+
+若前作已觀察到同一現象，說明本研究重現、縮小或延伸了哪個條件。未找到先例只能報告檢索範圍，不能直接推論是首次發現。
 
 ### 差異化句型
 
@@ -167,6 +171,37 @@ by [做法].
 
 ---
 
+## 引用與文字匹配檢查
+
+### 每個 citation 都要有明確職責
+
+寫完 Related Work 後，逐條問：
+- 這篇 citation 支持的是任務設定、方法分類、實驗結論，還是限制分析？
+- 句子中的描述是否真的出現在該論文，而不是只出現在二手印象中？
+- 若同一句有多個 citation，它們是否屬於同一類方法？是否需要拆開解釋差異？
+
+### 常見錯誤
+
+```latex
+% ❌ citation 與文字責任不清
+Several methods use retrieval to improve reasoning
+accuracy~\cite{rag,atlas,retro,flamingo}.
+```
+
+問題：這些工作可能任務、模型結構、訓練方式都不同；把它們放在同一句會讓 reviewer 懷疑作者沒有讀細。
+
+```latex
+% ✅ 分清楚 claim 和 citation
+Retrieval-augmented language models improve factual
+grounding by conditioning generation on external
+documents~\cite{rag,atlas}. A related line retrieves
+nearest-neighbor chunks during decoding to improve
+language modeling perplexity~\cite{retro}. Our method
+differs from both settings by ...
+```
+
+---
+
 ## 引用數量建議
 
 | 會議 | 建議引用數 | Related Work 長度 |
@@ -187,7 +222,7 @@ by [做法].
 
 - "The authors missed important related work: [X]" → 確保覆蓋所有主要方向
 - "The comparison with [X] is missing" → 在 Related Work 和 Experiments 中都要有
-- "The distinction from [X] is unclear" → 每組相關工作結尾必須有差異化
+- "The distinction from [X] is unclear" → 回查最接近的工作，明列相同、不同與仍未知的部分
 
 ---
 
@@ -219,6 +254,8 @@ Related Work 的位置有兩種常見選擇：
 □ 每個分組結尾是否說明了與本文的差異？
 □ 是否覆蓋了所有 reviewer 可能想到的相關方向？
 □ 是否引用了最新的相關論文（近 1-2 年）？
+□ 每個 citation 是否支撐句中的具體 claim？
+□ 是否檢查過文本描述與被引用論文內容一致？
 □ 是否避免了攻擊性語言？
 □ 總長度是否控制在 0.5-1 頁？
 □ 引用格式是否統一且正確？

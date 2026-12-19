@@ -25,7 +25,7 @@
 > The paper lacks ablation studies.
 
 **指出問題並提供方向（完整）：**
-> The paper would benefit from ablation studies that isolate the contribution of each component. Specifically, comparing (1) the full model, (2) without the attention module, and (3) without the contrastive loss would help readers understand the importance of each design choice.
+> Section 4 attributes the improvement to interaction between attention and the contrastive loss. Please compare the four combinations of these choices under the same training budget. Does the loss help more with attention than without it? An interval for that difference would clarify whether the evidence supports an interaction.
 
 ### 3. 使用緩和語氣
 
@@ -71,13 +71,13 @@
 | 模糊（避免） | 具體（推薦） |
 |-------------|-------------|
 | 「More experiments are needed.」 | 「Evaluating on [specific dataset] would test the method under [specific condition] and strengthen the generalization claim.」 |
-| 「The baselines are outdated.」 | 「Recent methods such as [X] (ICML 2025) and [Y] (NeurIPS 2025) have achieved strong results on the same benchmarks and should be included for a fair comparison.」 |
+| 「The baselines are outdated.」 | 「[Verified comparator] uses the same inputs and fits the latency limit in Section 2. How much of the reported gain remains against it at the same tuning budget?」 |
 
 ### 方法相關
 
 | 模糊（避免） | 具體（推薦） |
 |-------------|-------------|
-| 「The method has issues.」 | 「The optimization objective in Eq. (7) is non-convex, and the paper does not discuss convergence guarantees. Empirically demonstrating convergence (e.g., plotting the loss curve) would address this concern.」 |
+| 「The method has issues.」 | 「The convergence claim following Eq. (7) relies on [assumption]. Where is this established for the proposed update? A training curve could document behavior on the tested runs, while a general guarantee would require a proof.」 |
 | 「The assumptions are unrealistic.」 | 「Assumption 2 requires [specific condition], which is typically violated in [specific practical scenario]. Relaxing this assumption or empirically testing performance under violation would strengthen the work.」 |
 
 ---
@@ -187,7 +187,7 @@
 - **R**ecommendation（建議）：你建議怎麼改
 
 **範例：**
-> In Section 4.2 (Situation), the paper claims that the method achieves real-time performance (Topic). However, the reported inference time of 200ms per frame suggests this may not meet the common real-time threshold of 30 FPS (Assessment). I would suggest either adjusting the claim or providing optimization strategies that could bring the latency below 33ms (Recommendation).
+> Section 4.2 reports 200 ms of inference latency per frame. The application in Section 2 requires a response within 100 ms. Please report end-to-end latency on the target device and narrow the real-time claim if that deadline cannot be met.
 
 ### 優先級標記
 

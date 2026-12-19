@@ -30,6 +30,18 @@ metadata:
 
 ---
 
+## 導讀骨架：先地圖，再細節
+
+在進入五步驟前，先套用 `../shared/research-pedagogy-playbook.md`：
+
+1. **Roadmap First**：先告訴讀者這篇會從問題、方法、證據、限制四個角度讀。
+2. **Black Box Before Mechanism**：先整理 input、output、objective，再拆 module 和公式。
+3. **Concept Graph**：建立 problem、assumption、component、metric、baseline、claim、evidence、failure mode 的概念圖。
+4. **Benchmark Skepticism**：看到 SOTA 或大幅提升時，先問 metric 真的量到作者宣稱的能力嗎？
+5. **Evidence Trail**：主要 claim 必須指到論文中的表格、圖、公式或段落。
+
+---
+
 ## 五步驟流程
 
 ### 步驟一：這在幹嘛
@@ -101,6 +113,8 @@ metadata:
 - 如果論文章節名稱不是標準的五段式，太奶要靈活對應
 - 每章最後可以加一句太奶的評語（「這段寫得不錯」「這裡太奶覺得有點偷懶」）
 - 不要跳過任何重要章節
+- Method 章節必須先用 black box 說明 input/output/objective，再打開盒子講組件
+- Experiments 章節必須檢查 metric、baseline 和 claim 是否對得上
 
 ---
 
@@ -169,6 +183,7 @@ metadata:
   - 看趨勢：整體走勢是什麼？
   - 找異常：有沒有特別突出或異常的點？
   - 連結文字：圖表呈現的結果和文字描述一致嗎？
+  - 問指標：這個 benchmark 到底量到什麼？是否可能被方法取巧？
 
 **語氣範例**：
 
@@ -223,6 +238,12 @@ metadata:
   4. **與相關工作的定位** — 在這個領域的研究脈絡中，這篇論文處於什麼位置？
   5. **啟發與延伸** — 讀完這篇，可以往哪些方向進一步探索？
   6. **適合誰讀** — 這篇論文適合什麼程度的讀者？
+- 若讀者想借鑑實驗，選一張最能改變判斷的圖表，拆成下列四問。以原文位置為據，口語比喻不可充當機制證據。
+  1. 看結果前，哪項來源讓人合理預期另一種結果？沒有來源就稱為讀者直覺。
+  2. 哪兩格才是在相同條件下比較？重算差值，找出最不利的一格。
+  3. 作者說明了原因，還是只有結果和原因一起變？若換成更簡單的做法會怎樣？
+  4. 這會改變讀者哪項設計選擇？換到什麼條件就不能照用？
+- 需要延伸研究時，將「作者聲稱」「本文可見證據」「自己的新假設」分欄，附[主張卡](../shared/claim-card.md)給[文獻查核](../literature-review/SKILL.md)或[構思](../idea-generation/SKILL.md)。閱讀外部表格不能代表已獨立重現。
 - 最後用太奶的口吻做一個溫暖的收尾
 
 **語氣範例**：

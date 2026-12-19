@@ -24,7 +24,7 @@
 \author{Anonymous}
 \maketitle
 \begin{abstract}
-  [4 sentences: problem, method, result, impact]
+  [Question, comparison, finding and scope]
 \end{abstract}
 \input{sections/introduction}
 \input{sections/related_work}
@@ -40,21 +40,27 @@
 
 ## 表格範本
 
+[合成檢索案例](advanced-techniques.md)的主表。用同一預算內的比較呈現方向改變。正式報告另列配對差值的不確定性及估計方式。
+
 ```latex
 \begin{table}[t]
   \centering
-  \caption{Comparison with state-of-the-art methods on
-    Dataset-X. \textbf{Bold}: best. \underline{Underline}: second best.}
+  \caption{Results on the same 1,000 questions. Each row reports
+    percentages for candidate recall (Cand.), visible evidence
+    recall (Vis.) and answer exact match (EM). Budget counts
+    document tokens. Rank-based allocation is exploratory.}
   \label{tab:main_results}
-  \begin{tabular}{lccc}
+  \begin{tabular}{rlrrr}
     \toprule
-    Method & Metric-1 & Metric-2 & Metric-3 \\
+    Budget & Documents & Cand. & Vis. & EM \\
     \midrule
-    Baseline-A~\cite{ref1} & 72.1 & 68.3 & 45.2 \\
-    Baseline-B~\cite{ref2} & 74.5 & 70.1 & 47.8 \\
-    Baseline-C~\cite{ref3} & \underline{76.2} & \underline{71.5} & \underline{49.3} \\
+    1,024 & 4, equal  & 77 & 74 & 62 \\
+          & 12, equal & 90 & 66 & 57 \\
+          & 12, rank  & 90 & 77 & 64 \\
     \midrule
-    Ours & \textbf{78.3} & \textbf{73.8} & \textbf{52.1} \\
+    4,096 & 4, equal  & 77 & 77 & 64 \\
+          & 12, equal & 90 & 88 & 67 \\
+          & 12, rank  & 90 & 86 & 66 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -99,5 +105,5 @@
 2. 數學公式使用 `equation` 或 `align` 環境，每個公式加 `\label{}`。
 3. 引用使用 `\cite{}`，交叉引用使用 `\ref{}` 或 `\cref{}`。
 4. 表格使用 `booktabs`（`\toprule`, `\midrule`, `\bottomrule`）。
-5. 最佳結果加粗：`\textbf{}`，次佳底線：`\underline{}`。
+5. 若用粗體或底線呈現名次，在圖說中註明意義。遇到比較條件不同或估計不精確時，保留原始數值。
 6. 符號在首次出現時使用 inline math 定義。

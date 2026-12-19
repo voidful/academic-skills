@@ -2,13 +2,11 @@
 
 ## 核心原則
 
-摘要是整篇論文的縮影。Reviewer 讀完摘要後，對你的論文已經有了 70% 的判斷。一個好的摘要必須在 150-250 字內回答四個問題。
+讀者應能直接從摘要重建問題、比較、發現與有效範圍。依投稿要求控制字數。以下數字和方法均為示意。
 
----
+## 四個問題
 
-## 4 句話結構
-
-每篇頂級會議論文的摘要都可以拆解為以下四個部分（不一定恰好各一句，但邏輯上必須涵蓋）：
+若主線來自既有結果，可以先寫最能改變判斷的比較，再往前補問題與設計，往後補適用邊界。只保留核實過的發現，探索性推測不可升格成已確認的成功機制。
 
 ### 第 1 部分：問題（Problem）
 
@@ -38,7 +36,7 @@ We study the problem of novel view synthesis on the DTU dataset.
 - **要點**：
   - 不要講技術細節，講核心 idea
   - 強調「為什麼你的方法能解決上述問題」
-  - 使用 "We propose / We present / We introduce" 開頭
+  - 方法稿可直接說明做法。診斷研究則寫出被檢驗的預測與對照。
 
 **範例**：
 ```latex
@@ -58,20 +56,17 @@ with 8 attention heads and a hidden dimension of 512...
 
 ### 第 3 部分：結果（Results）
 
-- **目標**：用具體數字展示你的方法的效果
+- **目標**：扼要陳述核心發現與適用條件
 - **長度**：1-2 句
 - **要點**：
-  - 必須有具體數字（百分比、提升幅度）
-  - 提及你在哪些 benchmark 上做了實驗
-  - 與 SOTA 做明確比較
+  - 實證稿交代資料、同約束最強可比基準、效應大小與核心例外
+  - 理論稿說清假設、結論及相對於既有結果的差異
 
 **範例**：
 ```latex
 % 好的結果描述
-Extensive experiments on three standard benchmarks (DTU, BlendedMVS,
-and Tanks\&Temples) demonstrate that SparseRecon outperforms
-existing methods by 2.3 dB PSNR on average while requiring
-only 3 input views, compared to 10+ views for prior approaches.
+With three input views, our method achieved 25.41 dB PSNR
+on DTU, compared with 23.12 dB for RegNeRF.
 
 % 壞的結果描述（沒有數字）
 Experiments show that our method achieves superior performance
@@ -90,10 +85,9 @@ compared to existing approaches.
 **範例**：
 ```latex
 % 好的影響描述
-Our results suggest that explicit geometric reasoning,
-even at a coarse level, provides a strong inductive bias
-that significantly reduces the view requirements for
-high-quality reconstruction.
+This comparison quantifies the gain at three views.
+The number of views needed to meet a given quality target
+remains an open question.
 
 % 壞的影響描述（過度宣稱）
 Our method will revolutionize the field of 3D reconstruction.
@@ -184,29 +178,22 @@ through a self-supervised refinement module.
 
 ---
 
-## 完整好範例
+## 發現導向的摘要範例
+
+沿用[合成檢索案例](advanced-techniques.md)。標明預算、分母與反轉條件，保留事後發現的身分。
 
 ```latex
 \begin{abstract}
-Generating realistic human motions from text descriptions enables
-numerous applications in animation, gaming, and virtual reality,
-yet remains challenging due to the complexity of human dynamics
-and the ambiguity of natural language.  % [問題]
-%
-We present MotionCraft, a diffusion-based framework that decomposes
-the text-to-motion generation into semantic planning and motion
-synthesis stages, where the planner first extracts structured
-action primitives from text, and the synthesizer generates
-temporally coherent motions conditioned on these primitives.  % [方法]
-%
-On the HumanML3D and KIT-ML benchmarks, MotionCraft achieves
-an FID of 0.141 and 0.532 respectively, improving over the
-previous state-of-the-art by 18.5\% and 12.3\%, while
-producing motions rated 4.2/5.0 in human perceptual studies. % [結果]
-%
-Our analysis reveals that explicit semantic decomposition not
-only improves generation quality but also provides interpretable
-control over the generation process.  % [影響]
+Can retrieval recall guide the choice of how many documents
+to pass to a reader? We evaluated one reader on 1,000 questions
+under two document budgets. With equal token allocation, increasing
+retrieval depth from four to twelve raised candidate recall from
+77\% to 90\%. Answer exact match fell from 62\% to 57\% at
+1,024 tokens and rose from 64\% to 67\% at 4,096 tokens.
+An exploratory rank-based allocation reached 64\% at the
+smaller budget. For this reader, selecting depth by candidate
+recall alone would have missed the loss in answer accuracy
+under equal allocation at the smaller budget.
 \end{abstract}
 ```
 
@@ -218,7 +205,7 @@ control over the generation process.  % [影響]
 2. **先寫長版**：先不管字數限制，把想說的都寫下來
 3. **刪減到目標字數**：每一句都問「這句必要嗎？」
 4. **請他人閱讀**：找一個不熟悉你工作的人讀摘要，看他們能否理解
-5. **對照 4 句話結構**：確認四個部分都有涵蓋
+5. **對照四個問題**：確認四個部分都有涵蓋
 
 ---
 

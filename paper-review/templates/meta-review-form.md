@@ -1,119 +1,51 @@
 # Meta-Review Form (Area Chair)
 
-Use this template to synthesize multiple reviewer opinions into a cohesive meta-review and recommendation.
+<!-- Synthesize only the reviews, manuscript sections and rebuttal actually available. Use the venue's form when provided. Remove unused fields and instructions. -->
 
----
+## Paper information
 
-## Paper Information
-
-- **Title:**
-- **Paper ID:**
-- **Venue:**
-- **Number of Reviews:**
-
----
+- **Title or paper ID**
+- **Venue and track**
+- **Materials and versions considered**
+- **Number of reviews received**
 
 ## Summary of Reviews
 
-<!-- Briefly summarize the key points from each reviewer. -->
+<!-- Use one row per real review. Preserve the original scales. Do not invent scores, expertise or identities. -->
 
-### Reviewer 1
-- **Score:** _ / 10 | **Confidence:** _ / 5
-- **Key Strengths:**
-- **Key Concerns:**
+| Reviewer | Rating and confidence, if supplied | Key strengths | Central concerns and locations |
+|---|---|---|---|
+| R1 | | | |
 
-### Reviewer 2
-- **Score:** _ / 10 | **Confidence:** _ / 5
-- **Key Strengths:**
-- **Key Concerns:**
+## Consensus and Disputes
 
-### Reviewer 3
-- **Score:** _ / 10 | **Confidence:** _ / 5
-- **Key Strengths:**
-- **Key Concerns:**
+<!-- Separate agreement about the potential contribution from agreement about the evidence. Count a shared underlying issue once. -->
 
-<!-- Add more reviewers as needed -->
-
----
-
-## Consensus Points
-
-<!-- Points where all or most reviewers agree. -->
-
-### Agreed Strengths
-1.
-2.
-
-### Agreed Weaknesses
-1.
-2.
-
----
-
-## Key Concerns and Disputes
-
-<!-- Points where reviewers disagree, and your assessment of each dispute. -->
-
-### Dispute 1: [Topic]
-- **Reviewer positions:**
-- **AC assessment:**
-
-### Dispute 2: [Topic]
-- **Reviewer positions:**
-- **AC assessment:**
-
----
+| Claim | Positions and sources | Manuscript or rebuttal evidence | Assessment and remaining scope |
+|---|---|---|---|
+| C1 | | | |
 
 ## Rebuttal Assessment
 
-<!-- If a rebuttal was submitted, evaluate how effectively it addresses the concerns. -->
-
-### Concerns Addressed
-1. [Concern] — [How the rebuttal addressed it] — [Sufficiency: Fully / Partially / Not addressed]
-
-### Concerns Not Addressed
-1. [Concern] — [Impact on decision]
-
----
+- **Resolved concerns** — [which new evidence or clarification changed the assessment, with its location]
+- **Open concerns** — [what remains unresolved and which conclusions depend on it]
+- **Deferred work** — [promised future results that cannot be counted as evidence]
 
 ## Review Quality Assessment
 
-<!-- Evaluate the quality and reliability of each review. This helps calibrate the weight given to each opinion. -->
+<!-- Note material factual errors and evidence that resolved disagreements. Explain which arguments carry weight. Do not average scores or infer reviewer expertise from confidence alone. -->
 
-| Reviewer | Quality | Expertise | Weight |
-|----------|---------|-----------|--------|
-| R1 | High / Medium / Low | High / Medium / Low | |
-| R2 | High / Medium / Low | High / Medium / Low | |
-| R3 | High / Medium / Low | High / Medium / Low | |
+## Recommendation and Justification
 
----
+- **Recommendation**
+- **Confidence and limitations**
 
-## Recommendation
-
-**Decision:** Accept / Reject
-
-**Confidence in Decision:** High / Medium / Low
-
----
-
-## Justification
-
-<!-- A clear paragraph (4-8 sentences) explaining the recommendation. Reference specific reviewer comments and rebuttal responses. Address the key disputes and explain how you weighed different opinions. -->
-
-
-
----
+<!-- Explain the main decision, any independently supported contribution, the strongest remaining objection and what evidence would alter the decision. If only excerpts are available, identify limits on adjudication. -->
 
 ## Summary Statement for Authors
 
-<!-- A constructive paragraph summarizing the decision and key feedback. This will be shared with the authors. -->
-
-
-
----
+<!-- Explain the main assessment and the highest-priority revision. Distinguish required changes from optional research directions. -->
 
 ## Confidential Comments to Program Chairs
 
-<!-- Optional. Concerns about review quality, ethical issues, or other matters for the program chairs. -->
-
-
+<!-- Optional. Deliver separately from author-facing feedback. -->

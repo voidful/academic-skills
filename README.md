@@ -1,139 +1,77 @@
 # Academic Research Skills
 
-一套完整的學術研究 Skill 套件，符合 [Agent Skills 開放標準](https://agentskills.io/specification)。支援 **Claude Code**、**ChatGPT / Codex CLI**、**Gemini CLI**。
+這套研究技能協助你從實驗裡找出**哪個原先合理的判斷需要改變，以及哪一組證據足以改變它**。分析與討論預設使用繁體中文，LaTeX 和正式審稿使用英文。
 
-## Usage  
-Claude Code: `git clone <repo> ~/.claude/skills/academic-research` 
+## 已經跑完一批實驗
 
-ChatGPT/Codex CLI: `git clone <repo> ~/.codex/skills/academic-research` 
+在開啟本套件的對話中，指定實驗目錄或附上資料，即可用下列方式提問。
 
-Gemini CLI: `git clone <repo> ~/.gemini/skills/academic-research` 
-
-## 功能總覽
-
-| # | Skill | 說明 |
-|---|-------|------|
-| 01 | Paper Reading | 太奶角色論文導讀，繁中敘事風格 |
-| 02 | Idea Generation | 發散→搜索→收斂三階段構思 |
-| 03 | Experiment Design | 假設→變數→指標→Baseline→Ablation |
-| 04 | Proof Writer | 理論推導與 LaTeX 數學證明 |
-| 05 | Paper Writing | 頂會標準論文撰寫 |
-| 06 | Paper Review | 4步驟學術審稿流程 |
-| 07 | Professor Fit Analyser | 教授適配度分析與申請策略 |
-
-## 研究流程 Pipeline
-
+```text
+/analyze-results 請讀 runs/ 的主表、消融、失敗紀錄與原始設定。
+系統在哪些條件下成功？找出最違反原先預期、也最能改變設計的結果。
+比較最強的替代解釋，選出今天能寫的主線，再指出只補一個實驗該做什麼。
 ```
-教授分析 ─┐
-   07     ↓
-閱讀論文 → 發想 Idea → 設計實驗 → 理論推導 → 撰寫論文 → 審稿修改
-   01          02          03          04          05         06
-                                                    ↑          │
-                                                    └──────────┘
-                                                   (revision cycle)
+
+[結果分析](result-analysis/SKILL.md)會先重算可比的差值，再用[主張卡](shared/claim-card.md)分開追蹤效果、原因與適用範圍。缺少事前紀錄時保留探索性質。若資料只支持工程改善、負結果或還沒有明確差異，直接說明證據上限。
+
+**合成示例**　串流字幕系統升級後，平均字元錯誤率從 12.0% 降至 8.5%。拆開改字權限與候選重排器，才發現不能改字時，重排反而使錯誤率上升 0.4 個百分點。這會改變團隊在哪種介面使用重排器。它還無法回答重排究竟修復了哪些字。
+
+[查看四格比較、替代解釋與補驗設計](result-analysis/references/worked-example.md)，或在倉庫根目錄用 Python 3 重算合成資料。
+
+```bash
+python3 result-analysis/scripts/paired_contrasts.py \
+  result-analysis/examples/streaming-synthetic.csv \
+  --baseline base --candidate rerank --direction lower \
+  --interaction locked editable
 ```
+
+另一個[逐題歸因案例](result-analysis/references/gain-attribution.md)示範為什麼救回比例較高的那群問題，反而拖累了整套系統。從救回與新增錯誤推算何時該啟用第二次查詢，再到[論文寫作案例](paper-writing/references/advanced-techniques.md)看如何讓同一組比較貫穿圖表、引言與討論。
+
+工具只計算配對差值與描述統計，無須安裝第三方函式庫。測試指令為 `python3 -B -m unittest discover -s tests -v`。
+
+## 選擇研究步驟
+
+從手上的材料進入任一步驟。斜線指令是套件內的路由提示，也可以直接描述需求。
+
+| 指令 | 最適合的問題 | 交付 |
+|---|---|---|
+| [/read-paper](paper-reading/SKILL.md) | 這篇論文在講什麼？ | 太奶導讀、證據與限制 |
+| [/lit-review](literature-review/SKILL.md) | 有人觀察過相同或相反的結果嗎？ | 可追溯的文獻表、近似工作與反例 |
+| [/brainstorm](idea-generation/SKILL.md) | 哪個矛盾值得追？ | 可推翻的預測與一頁提案 |
+| [/experiment](experiment-design/SKILL.md) | 兩個解釋在哪個測試會得到不同結果？ | 關鍵對照、判讀規則與[計畫模板](experiment-design/templates/experiment-plan.md) |
+| [/analyze-results](result-analysis/SKILL.md) | 為何成功、何時失效，什麼值得寫？ | 候選主張、證據邊界、下一項實驗 |
+| [/prove](proof-writer/SKILL.md) | 哪些假設足以推出結論？ | 推導、證明與 LaTeX |
+| [/write-paper](paper-writing/SKILL.md) | 哪張圖能讓讀者檢查這個結論？ | 主張、圖表與論文段落 |
+| [/review](paper-review/SKILL.md) | 哪個質疑會改變審稿判斷？ | 四步審稿、可選的[同儕比較](paper-review/references/peer-comparison.md)和修稿重點 |
+| [/prof-fit](professor-fit-analyser/SKILL.md) | 哪位指導教授適合我的題目與階段？ | 適配度分析與申請策略 |
+
+實驗結果可回到設計階段，補足能區分原因的對照。純理論稿可直接從證明進入寫作。跨階段以[交接護照](shared/handoff-schema.md)保留主張編號與來源，依[誠信檢查表](shared/research-integrity-checklist.md)檢查實驗（A）、投稿前全文（B）和引用（C）。[人機協作檢查點](shared/human-in-the-loop.md)說明研究者需親自決定的事項。
 
 ## 安裝與使用
 
-本套件支援三大 AI agent 平台。選擇你使用的平台，將倉庫 clone 到對應的 skills 目錄即可。
-
-### Claude Code
+選擇一個環境，將整個倉庫放在同一目錄，以保留技能之間和 `shared/` 的相對連結。也可直接在工作區開啟本倉庫，請代理讀取[根入口](SKILL.md)、[Codex 調度器](AGENTS.md)或 [Claude Code 調度器](CLAUDE.md)。
 
 ```bash
-# 使用者層級（全域可用）
-git clone <repo-url> ~/.claude/skills/academic-research
+# Codex
+git clone https://github.com/voidful/academic-research-skills.git ~/.codex/skills/academic-research
 
-# 專案層級（僅該專案可用）
-git clone <repo-url> .claude/skills/academic-research
+# Claude Code
+git clone https://github.com/voidful/academic-research-skills.git ~/.claude/skills/academic-research
+
+# Gemini CLI
+git clone https://github.com/voidful/academic-research-skills.git ~/.gemini/skills/academic-research
 ```
 
-在 Claude Code 中使用 `/` 指令：
-
-```
-/read-paper          # 開始導讀一篇論文
-/brainstorm          # 從論文出發發想新 Idea
-/experiment          # 設計實驗方案
-/prove               # 撰寫數學證明
-/write-paper         # 撰寫論文各章節
-/review              # 審稿一篇論文
-/prof-fit            # 分析教授適配度
-```
-
-### ChatGPT / Codex CLI
-
-```bash
-# 使用者層級
-git clone <repo-url> ~/.codex/skills/academic-research
-
-# 專案層級
-git clone <repo-url> .codex/skills/academic-research
-```
-
-Skills 會自動被偵測。可透過 `@academic-research` 提及來啟用，或讓 agent 根據任務自動匹配。
-
-### Gemini CLI
-
-```bash
-# 使用者層級
-git clone <repo-url> ~/.gemini/skills/academic-research
-
-# 專案層級
-git clone <repo-url> .gemini/skills/academic-research
-```
-
-Skills 會透過 `activate_skill` 機制自動匹配使用者意圖。
-
-### 通用方式
-
-將本倉庫目錄複製到你的 AI agent 的 skills 目錄即可。根目錄 `SKILL.md` 作為入口，agent 會透過 `*/SKILL.md` 模式自動發現所有子 skills。
-
-## 目錄結構
-
-```
-├── SKILL.md                     # 根入口（monorepo skill，路由到子 skills）
-├── CLAUDE.md                    # Claude Code 調度器（定義 / 指令路由）
-├── paper-reading/               # 論文導讀
-│   ├── SKILL.md
-│   └── references/
-├── idea-generation/             # Idea 發想
-│   ├── SKILL.md
-│   └── references/
-├── experiment-design/           # 實驗設計
-│   ├── SKILL.md
-│   ├── references/
-│   └── templates/
-├── proof-writer/                # 理論證明
-│   ├── SKILL.md
-│   └── references/
-├── paper-writing/               # 論文撰寫
-│   ├── SKILL.md
-│   └── references/
-├── paper-review/                # 學術審稿
-│   ├── SKILL.md
-│   ├── references/
-│   └── templates/
-├── professor-fit-analyser/      # 教授適配度分析
-│   ├── SKILL.md
-│   ├── references/
-│   └── templates/
-└── shared/                      # 共享資源
-    ├── chinese-academic-glossary.md
-    ├── conference-standards.md
-    └── researcher-philosophies.md
-```
-
-## 語言說明
-
-- 分析、解釋、討論：繁體中文
-- LaTeX 輸出、正式審稿：英文
-- 數學符號與定理：英文
+只在單一專案使用時，可把目的地改為該專案內對應的技能目錄。若介面沒有註冊斜線指令，直接指名根入口或子技能的 `SKILL.md`。
 
 ## 設計參考
 
+- [P-Accept v4.1](https://github.com/mikutyan4/P-Accept/tree/76c3c35d7e3af03206a4de2fc0650980218cf9fc) 的事實萃取、科學價值與可信度分開評估、逐項裁決，延伸為從實驗規劃到修稿的主張追蹤。這套技能不會自動呼叫 P-Accept、上傳草稿或估算錄取機率。
 - [Agent Skills 開放標準](https://agentskills.io/specification)
 - [Orchestra-Research/AI-Research-SKILLs](https://github.com/Orchestra-Research/AI-Research-SKILLs)
 - [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills)
+- [Imbad0202/academic-research-skills](https://github.com/Imbad0202/academic-research-skills) 提供研究誠信、交接護照與協作深度量表的設計參考。
 
 ## License
 
-MIT
+[MIT](LICENSE)

@@ -5,7 +5,7 @@
 | 排名 | 原因 | 預防措施 |
 |------|------|---------|
 | 1 | 新穎性不足 | 在 Introduction 中清楚說明與現有方法的本質差異 |
-| 2 | 實驗不完整 | 包含完整 ablation、多個 baseline、多個資料集 |
+| 2 | 實驗不完整 | 補能區別競爭解釋的關鍵比較，核實作用邊界 |
 | 3 | 寫作不清晰 | 遵循 30 秒法則，每段一個訊息 |
 | 4 | 動機不明 | 每個技術選擇都要有 justification |
 | 5 | 比較不公平 | 確保所有方法使用相同的實驗設定 |
@@ -19,12 +19,12 @@
 
 **Abstract**：不看正文，只看 Abstract 能理解論文嗎？有提到具體實驗數字嗎？
 
-**Introduction**：讀完能清楚列出 3 個可驗證的貢獻嗎？
+**Introduction**：讀完能否指出研究改變哪個判斷及其驗證方式？
 
 **Related Work**：是否涵蓋所有 reviewer 可能想到的相關工作？是否清楚說明差異？
 
 **Method**：是否有足夠的細節讓讀者重現？每個設計選擇是否都有動機？
 
-**Experiments**：Introduction 中所有 claim 是否都有對應的實驗？Ablation 是否證明每個組件的必要性？
+**Experiments**：Introduction 中所有 claim 是否都有對應的實驗？消融是否足以支持特定元件的貢獻？更簡單的做法能否達成相同結果？
 
 **Conclusion**：是否誠實地討論了 limitations？Future work 是否具體而非泛泛而談？

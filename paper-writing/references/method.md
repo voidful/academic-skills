@@ -4,6 +4,8 @@
 
 Method section 是論文的技術核心。它必須讓讀者（1）理解你的方法的高層邏輯，（2）掌握每個組件的技術細節，（3）明白每個設計選擇背後的理由。遵循三要素結構：Overview → Details → Justification。
 
+Method 也是最容易出現 LLM 痕跡的地方。避免用未定義符號、零碎公式、冗長模組名、過多粗體或不必要的偽代碼堆砌「技術感」。好的 Method 應該先讓讀者理解資料如何流動，再用必要公式精確化關鍵操作。
+
 ---
 
 ## 三要素結構
@@ -42,6 +44,7 @@ estimated geometry and features (Sec.~\ref{sec:rendering}).
 - 必須引用 overview figure（通常是 Figure 2 或 Figure 1）
 - 用括號標註每個組件對應的 subsection
 - 使用 `\cref{}` 或 `Sec.~\ref{}` 做交叉引用
+- 模組名稱要短且一致；首次定義縮寫後全文固定使用，不要每次都加粗
 
 ### 要素 2：Details（技術細節）
 
@@ -93,9 +96,10 @@ a confidence-weighted average.
 % 4. 與其他選擇的比較
 We opt for a cost-volume-based approach over monocular
 depth estimation~\cite{midas} because it explicitly
-leverages multi-view geometry, providing more reliable
-estimates in overlapping regions
-(see ablation in \cref{tab:ablation}).
+leverages multi-view geometry. We hypothesize that it can
+reduce depth errors in overlapping regions. The comparison
+in \cref{tab:ablation} measures downstream image quality.
+It leaves regional depth errors unmeasured.
 ```
 
 ### 要素 3：Justification（合理性論證）
@@ -108,7 +112,9 @@ estimates in overlapping regions
 | 實證 | 有 ablation 支持 | "As shown in Table 3, this design improves by 1.2 dB" |
 | 直覺 | 合理的設計直覺 | "Since depth discontinuities often align with semantic boundaries, we..." |
 
-**最強的 justification** 結合理論與實證：先用直覺解釋為什麼這樣設計，再用 ablation 驗證。
+**區分設計理由與機制證據**。說明實際改變了哪些資訊流、成本或耦合關係，哪個可觀察量會依假說改變。事後提出的解釋放在討論。若只量到最終品質，不能聲稱已證明中間機制。
+
+若主張兩個元件必須共同作用，圖中標出傳遞的訊號及可以切斷、打亂或等成本替換的位置，結果段對應到干預和反例。若最簡替換保留效果，重新界定這個設計的貢獻。
 
 ---
 
@@ -242,6 +248,7 @@ estimate is coarse.
 - 每個損失項都要單獨定義
 - 每個超參數（$\lambda$）都要說明如何設定
 - 解釋為什麼選擇這個損失函數（而非其他選擇）
+- 不要把多個一行操作拆成一串 display equations；若只是中間變數，優先用文字或同一個 aligned equation 說清楚
 
 ---
 
@@ -257,6 +264,63 @@ estimate is coarse.
 **何時不需要**：
 - 方法流程很直覺（一個 forward pass）
 - Overview figure 已經足夠清晰
+- 偽代碼只是重複正文或用來填版面
+
+**使用前自問**：
+- 是否存在文字難以表達的分支、迭代、取樣或訓練/推理差異？
+- Algorithm 中每個變數是否已在正文定義？
+- 刪掉 Algorithm 後，讀者是否仍能透過 overview figure 和正文理解方法？若可以，刪掉。
+
+---
+
+## 避免 Method 的 AI 味
+
+### 1. 公式要服務敘事
+
+```latex
+% ❌ 零碎公式，且符號未定義
+We compute the alignment score.
+\begin{equation}
+s = q^\top k
+\end{equation}
+Then we normalize it.
+\begin{equation}
+\alpha = \mathrm{softmax}(s)
+\end{equation}
+```
+
+```latex
+% ✅ 先定義目的與符號，再用一組公式說清楚
+To aggregate evidence across retrieved passages, we compute
+an attention weight between the query representation
+$\mathbf{q}$ and each passage representation $\mathbf{k}_i$:
+\begin{equation}
+  \alpha_i =
+  \frac{\exp(\mathbf{q}^{\top}\mathbf{k}_i)}
+  {\sum_{j=1}^{N}\exp(\mathbf{q}^{\top}\mathbf{k}_j)}.
+  \label{eq:retrieval_attention}
+\end{equation}
+The weight $\alpha_i$ determines how much the final decoder
+state attends to passage $i$.
+```
+
+### 2. 不在 Method 中搶跑實驗比較
+
+Method 可以說明「為什麼選這個設計」，但不要在方法段落中反覆宣稱「比 baseline 更好」。性能比較、主結果、消融與 case study 應放在 Experiments。若需要提及 prior method，只用來定位設計差異：
+
+```latex
+% ✅ 克制定位差異
+Unlike retrieval-only systems that keep the generator
+unchanged, our model updates the decoder state with
+retrieval-conditioned evidence at each layer.
+```
+
+### 3. 模組名不是貢獻本身
+
+冗長模組名會讓方法看起來像自動生成的組件拼裝。命名時遵循：
+- 2-4 個詞為佳，例如 "evidence encoder"、"geometry refinement"。
+- 名稱描述功能，不描述宣傳詞。
+- 不用粗體反覆包裝模組名；重要性應由動機、公式和實驗支撐。
 
 ---
 
@@ -314,6 +378,9 @@ dimension $\mathbb{R}^{H/8 \times W/8 \times 1024}$.
 □ 超參數是否說明設定方式？
 □ 細節是否足夠讓人重現？
 □ 是否需要演算法虛擬碼？
+□ 是否避免零碎公式和未定義符號？
+□ 是否避免冗長模組名、縮寫不一致和粗體濫用？
+□ 是否沒有在 Method 中過早比較 baseline？
 ```
 
 ---

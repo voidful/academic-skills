@@ -38,7 +38,7 @@
 | $\cap$ | 交集 | `\cap` |
 | $\setminus$ | 集合差 | `\setminus` |
 | $\times$ | 笛卡爾積 | `\times` |
-| $|A|$ | 集合大小 | `|A|` or `\lvert A \rvert` |
+| $\lvert A \rvert$ | 集合大小 | `\lvert A \rvert` |
 
 ### 邏輯符號
 
