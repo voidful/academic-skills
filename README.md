@@ -53,13 +53,13 @@ python3 result-analysis/scripts/paired_contrasts.py \
 
 ```bash
 # Codex
-git clone https://github.com/voidful/academic-research-skills.git ~/.codex/skills/academic-research
+git clone https://github.com/voidful/academic-skills.git ~/.codex/skills/academic-research
 
 # Claude Code
-git clone https://github.com/voidful/academic-research-skills.git ~/.claude/skills/academic-research
+git clone https://github.com/voidful/academic-skills.git ~/.claude/skills/academic-research
 
 # Gemini CLI
-git clone https://github.com/voidful/academic-research-skills.git ~/.gemini/skills/academic-research
+git clone https://github.com/voidful/academic-skills.git ~/.gemini/skills/academic-research
 ```
 
 只在單一專案使用時，可把目的地改為該專案內對應的技能目錄。若介面沒有註冊斜線指令，直接指名根入口或子技能的 `SKILL.md`。
