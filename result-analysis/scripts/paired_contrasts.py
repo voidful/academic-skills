@@ -4,6 +4,7 @@ import csv
 import json
 import statistics
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from pathlib import Path
 
 COLUMNS = ("setting", "unit", "method", "value")
@@ -42,11 +43,29 @@ def read_pairs(path, baseline, candidate):
     return groups
 
 
+def leave_one_out(differences):
+    """Describe the influence of each paired unit without dropping any observations."""
+    if len(differences) < 2:
+        return None
+    # Sum once, exactly. Removing a very large gain must not lose smaller ones.
+    total = sum(Fraction(value) for value in differences.values())
+    remaining = {unit: (total - Fraction(value)) / (len(differences) - 1)
+                 for unit, value in differences.items()}
+    return {
+        "min_mean_gain": min(remaining.values()),
+        "max_mean_gain": max(remaining.values()),
+        "sign_flips": [unit for unit, mean in remaining.items() if mean * total < 0],
+        "ties": [unit for unit, mean in remaining.items() if mean == 0],
+    }
+
+
 def summarize(differences):
     values = list(differences.values())
     return {
         "n": len(values),
         "mean_gain": statistics.mean(values),
+        "median_gain": statistics.median(values),
+        "leave_one_out": leave_one_out(differences),
         "sample_sd": statistics.stdev(values) if len(values) > 1 else None,
         "positive": sum(x > 0 for x in values),
         "zero": values.count(0),
@@ -84,8 +103,13 @@ def analyze(path, baseline, candidate, direction, interaction):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", type=Path)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="CSV header (UTF-8)\nsetting,unit,method,value",
+    )
+    parser.add_argument("path", type=Path, help="Input CSV. "
+                        "Use one row per method for each paired unit. Positive gain favors the candidate.")
     parser.add_argument("--baseline", required=True)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--direction", choices=("lower", "higher"), required=True,

@@ -30,6 +30,33 @@ class ContrastTest(unittest.TestCase):
             self.assertEqual(run.stdout, "")
             return run.stderr
 
+    def test_one_large_gain_can_hide_typical_losses(self):
+        rows = ("X,a,base,0\nX,a,rerank,30\nX,b,base,2\nX,b,rerank,0\n"
+                "X,c,base,1\nX,c,rerank,0\n")
+        report = self.run_cli(rows, direction="higher")["settings"]["X"]
+        self.assertEqual(report["mean_gain"], 9)
+        self.assertEqual(report["median_gain"], -1)
+        self.assertEqual(report["leave_one_out"], {
+            "min_mean_gain": -1.5, "max_mean_gain": 14.5,
+            "sign_flips": ["a"], "ties": [],
+        })
+        self.assertEqual(len(report["by_unit"]), 3)
+
+    def test_removal_to_zero_is_not_a_reversal(self):
+        rows = "X,a,base,1\nX,a,rerank,0\n"
+        self.assertIsNone(self.run_cli(rows)["settings"]["X"]["leave_one_out"])
+        rows += "X,b,base,1\nX,b,rerank,1\n"
+        check = self.run_cli(rows)["settings"]["X"]["leave_one_out"]
+        self.assertEqual(check["sign_flips"], [])
+        self.assertEqual(check["ties"], ["a"])
+
+    def test_leave_one_out_interaction(self):
+        summary = self.run_cli(interaction=("locked", "editable"))["interaction"]
+        check = summary["leave_one_out"]
+        self.assertAlmostEqual(check["min_mean_gain"], 1.7)
+        self.assertAlmostEqual(check["max_mean_gain"], 6.4 / 3)
+        self.assertEqual(check["sign_flips"], [])
+
     def test_reversal(self):
         report = self.run_cli(interaction=("locked", "editable"))
         self.assertEqual(report["settings"]["locked"]["mean_gain"], -0.4)
