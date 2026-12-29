@@ -697,6 +697,28 @@ At minimum, include these sections when enough evidence exists:
 
 If some sections cannot be completed, keep the section title and explicitly state what is missing.
 
+## Decision list
+
+After the final verdict, list the choices you made that the user did not specify, so
+they can check them before building on the result. Write the list in the output
+language.
+
+- Put the choice with the most effect on the result first. Number each decision,
+  letter the alternatives, and mark the one you used.
+- Include definitions, scope, and edge cases you filled in, not only matters of style.
+- When the user replies "1b, 3a", change those items and whatever depends on them.
+  Leave the rest as it is, and say what changed.
+- Skip choices that do not affect the result. If you decided nothing for the user,
+  leave the list out.
+
+Example:
+
+- `1. Applicant level: a. PhD applicant (used) / b. master's, thesis track`
+- `2. Field norms: a. conference-driven CS (used) / b. journal-driven biomedicine`
+- `3. Coverage: a. papers since 2021 read in depth (used) / b. full publication list`
+
+Still ask for the required inputs. The list covers only what you inferred.
+
 ## Final Verdict Requirements
 
 End with:
