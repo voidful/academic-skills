@@ -47,6 +47,12 @@ paper-reading → literature-review → idea-generation → experiment-design
 
 技能之間用[交接護照](shared/handoff-schema.md)傳遞來源、驗證狀態與待辦。[誠信檢查](shared/research-integrity-checklist.md)涵蓋實驗後 Gate A、投稿前 Gate B、引用核實 Gate C。需人類決定處見[人機協作檢查點](shared/human-in-the-loop.md)。
 
+## 決策清單
+
+每個子 Skill 交付時，都附一份清單，列出使用者沒有指定、由你代為決定的事。影響結論最大的排最前面。每項編號，備選方案標字母，並標出採用的選項，使用者回「1b、3a」就能改。清單也包含你自行補上的定義、範圍和邊界條件。
+
+選哪個子 Skill 也算一項，例如 `1 入口：a 先分析既有結果（採用）／b 直接設計新實驗`。各領域的例子見子 Skill。必須由研究者定案的事，仍依[人機協作檢查點](shared/human-in-the-loop.md)停下來問，不用清單代替。
+
 ## 語言慣例
 
 - **預設語言**: 繁體中文（分析、解釋、討論）
